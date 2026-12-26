@@ -11,9 +11,21 @@ services:
       - "13378:80"
 
     volumes:
-      - /mnt/@usb/sda2/Audiobooks:/audiobooks
-      - /mnt/@usb/sda2/Podcasts:/podcasts
-      - /mnt/@usb/sda2/Books:/books
+      - type: bind
+        source: /volume1/media/Audiobooks
+        target: /audiobooks
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /volume1/media/Podcasts
+        target: /podcasts
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /volume1/media/Books
+        target: /books
+        bind:
+          create_host_path: false
       - /volume1/appdata/audiobookshelf/metadata:/metadata
       - /volume1/appdata/audiobookshelf/config:/config
 
